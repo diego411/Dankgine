@@ -1,4 +1,3 @@
-#![feature(test)]
 #[macro_use]
 extern crate serde_derive;
 extern crate serde_json;
@@ -11,7 +10,7 @@ use crate::core::engine::State;
 
 mod collisions;
 pub mod core;
-mod geometry;
+pub mod geometry;
 mod utils;
 
 lazy_static! {
