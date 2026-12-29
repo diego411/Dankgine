@@ -1,0 +1,96 @@
+:root {
+    --page: #dfe5e6;
+    --ink: #14252e;
+    --muted: #4c616b;
+    --line: #b4c1c5;
+    --accent: #b8431a;
+    font-family: Bahnschrift, "DIN Alternate", "Franklin Gothic Medium", "Segoe UI", sans-serif;
+    color: var(--ink);
+    background: var(--page);
+}
+
+* { box-sizing: border-box; }
+
+body { margin: 0; }
+
+main {
+    display: grid;
+    grid-template-columns: 17rem minmax(0, auto);
+    grid-template-rows: auto auto 1fr;
+    grid-template-areas:
+        "header stage"
+        "demos  stage"
+        "panel  stage";
+    gap: 1.5rem 3rem;
+    justify-content: center;
+    min-height: 100vh;
+    padding: 2rem;
+}
+
+header { grid-area: header; }
+
+h1 { margin: 0; font-size: 2.5rem; line-height: 1; letter-spacing: -0.02em; }
+h2 { margin: 0; font-size: 1.125rem; }
+p { margin: 0.5rem 0 0; line-height: 1.45; color: var(--muted); }
+
+nav { grid-area: demos; display: grid; border-top: 1px solid var(--line); }
+
+nav a {
+    padding: 0.55rem 0;
+    border-bottom: 1px solid var(--line);
+    color: inherit;
+    text-decoration: none;
+}
+
+nav a:hover { color: var(--accent); }
+nav a[aria-current] { color: var(--accent); font-weight: 700; }
+
+.stage { grid-area: stage; align-self: center; }
+
+canvas {
+    display: block;
+    width: min(calc(100vh - 4rem), calc(100vw - 24rem));
+    cursor: crosshair;
+    touch-action: none;
+}
+
+.panel { grid-area: panel; display: grid; gap: 1.25rem; align-content: start; }
+
+.controls { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.5rem; }
+
+button {
+    padding: 0.55rem 0;
+    border: 1px solid var(--ink);
+    border-radius: 3px;
+    background: none;
+    color: inherit;
+    font: inherit;
+    cursor: pointer;
+}
+
+button:hover { background: var(--ink); color: var(--page); }
+
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+fieldset { display: grid; gap: 0.35rem; margin: 0; padding: 0; border: 0; }
+legend { padding: 0 0 0.35rem; color: var(--muted); }
+input { accent-color: var(--accent); }
+
+dl { margin: 0; }
+dl div { display: flex; justify-content: space-between; padding: 0.3rem 0; }
+dt { color: var(--muted); }
+dd { margin: 0; font-variant-numeric: tabular-nums; }
+
+@media (max-width: 760px) {
+    main {
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-rows: none;
+        grid-template-areas: "header" "demos" "stage" "panel";
+        gap: 1rem;
+        padding: 1rem;
+    }
+
+    h1 { font-size: 2rem; }
+    nav { grid-template-columns: 1fr 1fr; column-gap: 1rem; }
+    canvas { width: 100%; }
+}

@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Dankgine demos</title>
+    <style>/*{{style}}*/</style>
+</head>
+
+<body>
+    <main>
+        <header>
+            <h1>Dankgine</h1>
+            <p>A Verlet physics engine written in Rust, running here as WebAssembly.</p>
+        </header>
+
+        <nav id="demos" aria-label="Demos"></nav>
+
+        <section class="stage" aria-label="Simulation">
+            <canvas id="canvas" aria-label="Physics simulation, drag to interact"></canvas>
+        </section>
+
+        <section class="panel">
+            <div class="about">
+                <h2 id="title"></h2>
+                <p id="description"></p>
+            </div>
+            <div class="controls">
+                <button id="pause" type="button">Pause</button>
+                <button id="step" type="button">Step</button>
+                <button id="restart" type="button">Restart</button>
+            </div>
+            <fieldset id="broad-phase">
+                <legend>Collision search</legend>
+                <label><input type="radio" name="broad-phase" value="quadtree" checked> Quadtree</label>
+                <label><input type="radio" name="broad-phase" value="brute-force"> Brute force</label>
+            </fieldset>
+            <dl>
+                <div><dt>Bodies</dt><dd id="bodies">0</dd></div>
+                <div><dt>Engine time per frame</dt><dd id="time">0.0 ms</dd></div>
+            </dl>
+        </section>
+    </main>
+
+    <script id="wasm" type="application/octet-stream">{{wasm}}</script>
+    <script type="module">
+/*{{bindings}}*/
+/*{{main}}*/
+    </script>
+</body>
+
+</html>
